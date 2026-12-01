@@ -69,3 +69,18 @@ Run the automated test suite from the project root:
 ```bash
 python -m unittest discover -s tests -v
 ```
+## Test Results
+
+All 7 automated tests pass successfully, covering preview safety, duplicate-file handling, error handling, file organization, undo functionality, and confirmation prompts.
+
+## Future Improvements
+
+- Add a graphical user interface (GUI).
+- Support custom file categories.
+- Add scheduled automatic file organization.
+
+## Author
+
+Spoorthi Valluri
+
+GitHub: https://github.com/spoorthivalluri
