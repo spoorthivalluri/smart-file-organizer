@@ -1,39 +1,38 @@
 # Smart File Organizer
 
-A beginner-friendly Python application that automatically sorts loose files in a folder into category subfolders based on their file extensions—with a read-only preview mode, duplicate-filename protection, activity logging, and undo support.
+A beginner-friendly Python application that automatically sorts files into category folders based on their file extensions—available as both a **CLI tool** (`main.py`) and a **Streamlit web app** (`app.py`), with read-only previews, duplicate-filename protection, activity logging, and undo support.
 
 ## Features
 
 - **Automatic Extension-Based Sorting**: Groups files into `Images`, `Documents`, `Videos`, `Audio`, `Archives`, `Presentations`, and `Others` using rules defined in `config.py`.
-- **Read-Only Preview Mode**: Inspect where every file will go before any folders are created or files are moved.
-- **Confirmation Prompts**: Asks for explicit `yes/no` confirmation before moving files or undoing changes.
+- **Streamlit Web Interface (`app.py`)**: Upload multiple files in your browser, inspect a preview table (filename, extension, destination category), organize into category folders, and download the organized result as a `.zip` archive without accessing your local filesystem.
+- **Interactive CLI (`main.py`)**: Preview changes read-only, confirm before moving local files, and undo the last organization run using `logs/history.json`.
 - **Duplicate Filename Protection**: Never overwrites existing files; conflicting filenames are automatically renamed (e.g., `photo (1).jpg`).
 - **Safe Folder & Error Handling**: Skips existing subfolders and catches file/permission errors gracefully without stopping the rest of the run.
-- **Movement History & Undo**: Records every move in `logs/organizer.log` and `logs/history.json` so you can undo the last organization run.
+- **Movement History & Logging**: Records CLI moves in `logs/organizer.log` and `logs/history.json`.
 
 ## Project Structure
 
 ```text
 Smart_File_Organizer/
+├── app.py                   # Streamlit web interface (upload, preview, ZIP download)
 ├── main.py                  # Interactive CLI menu and user prompts
 ├── config.py                # File extension-to-category mapping and get_category()
 ├── organizer.py             # Folder scanning, previewing, and safe file moving
 ├── logger.py                # Text logging, JSON history, and undo support
+├── requirements.txt         # Web app dependencies (Streamlit)
 ├── README.md                # Project documentation
 └── tests/
     ├── sample_files/        # Safe dummy files for manual testing
-    └── test_organizer.py    # Automated unit tests
+    ├── test_organizer.py    # Automated CLI/core unit tests
+    └── test_app.py          # Automated web helper unit tests
 ```
 
 ## Technologies Used
 
-- **Python 3.12** (uses built-in standard library modules only—no third-party packages required)
-- `pathlib` — cross-platform file and directory path handling
-- `shutil` — safe file moving
-- `json` — storing movement history for undo support
-- `logging` — writing human-readable activity logs
-- `datetime` — timestamping organization runs
-- `unittest` & `tempfile` — automated testing
+- **Python 3.12**
+- **Streamlit** — interactive web interface (`app.py`)
+- **Python Standard Library** (`pathlib`, `shutil`, `zipfile`, `json`, `logging`, `datetime`, `tempfile`, `unittest`)
 
 ## Installation
 
@@ -41,9 +40,28 @@ Smart_File_Organizer/
    ```bash
    python --version
    ```
-2. Open a terminal in the `Smart_File_Organizer` folder. No `pip install` steps are needed because the project uses only Python's built-in libraries.
+2. *(Optional — only needed for the Streamlit web interface)* Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+   The CLI application (`main.py`) uses only Python's built-in libraries.
 
 ## Usage
+
+### Option A: Streamlit Web App
+
+Start the local web server:
+
+```bash
+streamlit run app.py
+```
+
+1. Upload one or more files in the browser.
+2. Inspect the **Organization Preview** table (Filename, Extension, Destination Category, ZIP Destination).
+3. Click **Organize Files** to sort them into category folders and generate a ZIP archive.
+4. Click **Download Organized ZIP** to save `organized_files.zip`.
+
+### Option B: CLI Application
 
 Start the interactive menu by running:
 
