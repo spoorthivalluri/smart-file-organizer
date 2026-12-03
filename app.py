@@ -168,7 +168,10 @@ def organize_uploaded_files_to_zip(uploaded_files):
 
 def _get_upload_signature(uploaded_files):
     """Create a lightweight signature to detect when the uploaded file list changes."""
-    return tuple((f.name, getattr(f, "size", None)) for f in uploaded_files)
+    return tuple(
+        (f.name, getattr(f, "size", None), getattr(f, "file_id", None))
+        for f in uploaded_files
+    )
 
 
 def render_sidebar():

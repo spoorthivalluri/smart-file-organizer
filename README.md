@@ -89,7 +89,7 @@ python -m unittest discover -s tests -v
 ```
 ## Test Results
 
-All 7 automated tests pass successfully, covering preview safety, duplicate-file handling, error handling, file organization, undo functionality, and confirmation prompts.
+All 10 automated tests pass successfully, covering CLI preview safety, duplicate-file handling, error handling, file organization, undo functionality, confirmation prompts, and Streamlit web preview/ZIP packaging.
 
 ## Future Improvements
 
